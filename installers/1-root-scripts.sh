@@ -9,7 +9,8 @@ for script in \
     base-packages.sh \
     trixie-cuda.sh \
     llvm-apt.sh \
-    terralang.sh
+    terralang.sh \
+    gforth-from-source.sh
 
 do
     ./$script
