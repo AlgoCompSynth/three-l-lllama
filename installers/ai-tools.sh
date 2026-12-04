@@ -6,6 +6,9 @@ source set-installer-envars
 export LOGFILE=$HOME/Logfiles/ai-tools.log
 rm --force $LOGFILE
 
+echo "....Installing llama.cpp to $HOME/.local"
+curl -LsSf https://llama.app/install.sh | sh
+
 echo "....Activating Homebrew PATH"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 
