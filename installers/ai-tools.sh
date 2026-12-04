@@ -15,6 +15,7 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 echo "....Installing coding agents"
 brew trust --formula anomalyco/tap/opencode
 brew install --yes --quiet \
+    block-goose-cli \
     anomalyco/tap/opencode \
     fd \
     pi-coding-agent \
