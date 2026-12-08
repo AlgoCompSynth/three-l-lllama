@@ -17,11 +17,13 @@ echo "....Installing base packages"
 sudo apt-get install -qqy \
     apt-file \
     bash \
+    bubblewrap \
     build-essential \
     ccache \
     cmake \
     curl \
     dialog \
+    fennel \
     file \
     git \
     gnupg \
@@ -30,12 +32,17 @@ sudo apt-get install -qqy \
     libzstd-dev \
     love \
     lsb-release \
+    luajit \
     man-db \
+    neovim \
     nvtop \
     plocate \
+    ripgrep \
+    starship \
     sudo \
     time \
-    vim-nox \
+    tmux \
+    tree \
     wget \
     xdg-utils \
     zlib1g-dev \

@@ -11,17 +11,9 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 
 echo "....Installing brew packages"
 brew install --yes --quiet \
-    bubblewrap \
-    fennel \
     font-caskaydia-cove-nerd-font \
     font-fira-code-nerd-font \
-    luajit \
-    neovim \
     node \
-    ripgrep \
-    starship \
-    tmux \
-    tree \
     uv \
     >> $LOGFILE 2>&1
 
