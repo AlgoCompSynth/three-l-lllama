@@ -30,8 +30,6 @@ RUN useradd \
     --user-group \
   $ADMIN_USER && \
   echo "${ADMIN_USER}:${ADMIN_PASSWD}" | chpasswd
-RUN echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | tee /etc/sudoers.d/sudo-group && \
-  chmod go-rwx /etc/sudoers.d/sudo-group
 
 RUN mkdir -p $ADMIN_PROJECTS $ADMIN_LOGFILES $ADMIN_LOCALBIN && \
     chown -R "${ADMIN_USER}:${ADMIN_USER}" $ADMIN_HOME && \
