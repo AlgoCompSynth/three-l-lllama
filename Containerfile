@@ -18,7 +18,6 @@ RUN apt-get update -qq \
   && apt-get install -qqy \
   sudo \
   > bootstrap.log 2>&1
-RUN nvidia-smi || true
 
 # create the admin user
 RUN useradd \
