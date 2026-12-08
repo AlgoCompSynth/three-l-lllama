@@ -12,18 +12,25 @@ if [[ "$(which nvidia-smi 2>/dev/null | wc -l)" -gt "0" \
 then
 
     # https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian
-    echo "....Installing CUDA compiler and libraries"
     pushd /tmp > /dev/null
-        rm --force *.deb
-        wget --quiet \
-            https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/cuda-keyring_1.1-1_all.deb
-        sudo dpkg -i cuda-keyring_1.1-1_all.deb \
+        rm --force $CUDA_REPO_PACKAGE
+
+        echo "....Downloading $CUDA_REPO_URL"
+        wget --quiet $CUDA_REPO_URL
+
+        echo "....Installing $CUDA_REPO_PACKAGE"
+        sudo dpkg -i $CUDA_REPO_PACKAGE \
             >> $LOGFILE 2>&1
+
+        echo "...Saving $CUDA_KEYS"
+        sudo cp $CUDA_KEYS /usr/share/keyrings/
+
+        echo "....Installing CUDA compiler and libraries $CUDA_VERSION"
         sudo apt-get update \
             >> $LOGFILE 2>&1
         sudo apt-get -y install \
-            cuda-compiler-13-3 \
-            cuda-libraries-13-3 \
+            cuda-compiler-${CUDA_VERSION} \
+            cuda-libraries-${CUDA_VERSION} \
             >> $LOGFILE 2>&1
 
     popd > /dev/null

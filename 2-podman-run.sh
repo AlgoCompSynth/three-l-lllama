@@ -26,4 +26,4 @@ podman container run \
     $IMAGE_NAME \
     /sbin/init
 
-podman container list
+podman container list --all --size
