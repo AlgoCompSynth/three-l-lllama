@@ -8,14 +8,17 @@ source set-host-envars
 
 echo "..Building base image"
 podman image build \
-  --compress \
-  --env ADMIN_USER=$USER \
-  --file Containerfile \
-  --tag $IMAGE_NAME \
-  $NVIDIA_FLAGS \
-  $SECURITY_FLAGS \
-  --squash-all \
-  .
+    --build-arg ADMIN_USER=$USER \
+    --build-arg ADMIN_FULLNAME="Administrator" \
+    --build-arg ADMIN_PASSWD="${ADMIN_PASSWD}" \
+    --build-arg TIME_ZONE="$(timedatectl | grep 'Time zone' | sed 's/^.*zone: //' | sed 's/ .*$//')" \
+    --compress \
+    --pull=newer \
+    --tag $IMAGE_NAME \
+    $NVIDIA_FLAGS \
+    $SECURITY_FLAGS \
+    --squash-all \
+    .
 
 echo ""
 podman image list
