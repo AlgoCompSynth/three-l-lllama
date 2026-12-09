@@ -37,6 +37,7 @@ sudo apt-get install -qqy \
     man-db \
     neovim \
     nvtop \
+    pd-lua \
     plocate \
     ripgrep \
     starship \
