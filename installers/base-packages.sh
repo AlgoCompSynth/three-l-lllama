@@ -23,6 +23,7 @@ sudo apt-get install -qqy \
     cmake \
     curl \
     dialog \
+    faust \
     fennel \
     file \
     git \
