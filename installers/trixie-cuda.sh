@@ -25,16 +25,15 @@ then
         echo "...Saving $CUDA_KEYS"
         sudo cp $CUDA_KEYS /usr/share/keyrings/
 
-        echo "....Installing CUDA compiler and libraries $CUDA_VERSION"
+        echo "....Installing CUDA compiler $CUDA_VERSION"
         sudo apt-get update \
             >> $LOGFILE 2>&1
         sudo apt-get -y install \
-            cuda-compiler-${CUDA_VERSION} \
-            cuda-libraries-${CUDA_VERSION} \
+            cuda-nvcc-${CUDA_VERSION} \
             >> $LOGFILE 2>&1
 
     popd > /dev/null
-    echo "....CUDA compiler and libraries are installed"
+    echo "....CUDA compiler is installed"
 
 else
     echo "....NVIDIA GPU not found - not installing CUDA"
